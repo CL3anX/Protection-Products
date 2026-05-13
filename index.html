@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Equipment Protection | New City Mechanical</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --orange: #ffa500;
+    --orange-dark: #e08c00;
+    --dark: #111214;
+    --dark2: #1a1c20;
+    --dark3: #22252b;
+    --purple-accent: #6767ce;
+    --green-accent: #2e8b2e;
+    --text: #e8e8e8;
+    --text-muted: #9aa0ab;
+    --border: rgba(255,165,0,0.18);
+    --card-bg: #1c1f25;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--dark2);
+    border-bottom: 2px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav img.logo {
+    height: 48px;
+    object-fit: contain;
+  }
+  nav .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-left: 28px;
+    transition: color 0.2s;
+  }
+  nav .nav-links a:hover { color: var(--orange); }
+  nav .nav-cta {
+    background: var(--orange);
+    color: #000;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    margin-left: 28px;
+    transition: background 0.2s;
+  }
+  nav .nav-cta:hover { background: var(--orange-dark); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f12 0%, #1a1c20 50%, #0d0f12 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 40px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255,165,0,0.07) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    max-width: 680px;
+    margin: 0 auto 36px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .badge {
+    background: rgba(255,165,0,0.1);
+    border: 1px solid rgba(255,165,0,0.3);
+    border-radius: 3px;
+    padding: 6px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+  .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: #000;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1px solid rgba(255,165,0,0.45);
+    color: var(--orange);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: rgba(255,165,0,0.08); border-color: var(--orange); }
+
+  /* ── WHY SECTION ── */
+  .why-strip {
+    background: #0e1013;
+    border-bottom: 1px solid var(--border);
+    padding: 56px 40px;
+  }
+  .why-strip .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .why-strip h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .cost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .cost-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--orange);
+    border-radius: 4px;
+    padding: 24px 20px;
+    position: relative;
+  }
+  .cost-card .cost-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .cost-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .cost-card p { font-size: 0.9rem; color: var(--text-muted); }
+  .cost-card .price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 10px;
+  }
+  .cost-card .price span { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .section-header {
+    margin-bottom: 52px;
+  }
+  .section-header h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .section-header h2 span { color: var(--orange); }
+  .section-header p { color: var(--text-muted); max-width: 600px; font-size: 1rem; }
+
+  /* ── PRODUCT CARD ── */
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+  .product-card.reverse { direction: rtl; }
+  .product-card.reverse > * { direction: ltr; }
+  .product-img-panel {
+    background: #13151a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255,165,0,0.05) 0%, transparent 75%);
+    pointer-events: none;
+  }
+  .product-img-panel img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 12px 32px rgba(0,0,0,0.6));
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover .product-img-panel img { transform: scale(1.04); }
+  .product-info {
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .product-type {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .product-info h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+  .product-info .subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .product-info p {
+    font-size: 0.95rem;
+    color: #ccc;
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+
+  /* Features list */
+  .feat-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    margin-bottom: 28px;
+  }
+  .feat-list li {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .feat-list li::before {
+    content: '✓';
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Specs table */
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    font-size: 0.82rem;
+  }
+  .specs-table th, .specs-table td {
+    padding: 7px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .specs-table thead th {
+    background: rgba(255,165,0,0.12);
+    color: var(--orange);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.08em;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+  }
+  .specs-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+  .specs-table td:first-child { color: var(--text-muted); }
+  .specs-table td:not(:first-child) { color: #ddd; font-weight: 600; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    margin-bottom: -1px;
+  }
+  .tab-btn.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── COMPARISON ── */
+  .comparison-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 60px;
+  }
+  .comparison-wrap h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 20px 28px;
+    background: rgba(255,165,0,0.08);
+    border-bottom: 1px solid var(--border);
+    color: var(--orange);
+  }
+  .comp-table { width: 100%; border-collapse: collapse; }
+  .comp-table th, .comp-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.88rem;
+  }
+  .comp-table thead th { background: #13151a; font-family: 'Oswald', sans-serif; letter-spacing: 0.06em; font-size: 0.82rem; color: #ddd; }
+  .comp-table tbody tr:hover { background: rgba(255,165,0,0.04); }
+  .comp-table td:first-child { color: var(--text-muted); }
+  .comp-table td .check { color: var(--orange); font-size: 1rem; }
+  .comp-table td .dash { color: rgba(255,255,255,0.2); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+  .dark-section { background: #0e1013; }
+
+  /* ── WHY CHOOSE US ── */
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .benefit-card {
+    padding: 28px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    border-left: 3px solid var(--orange);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .benefit-card:hover { border-left-color: var(--orange-dark); transform: translateY(-2px); }
+  .benefit-card .icon { font-size: 1.6rem; margin-bottom: 12px; }
+  .benefit-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .benefit-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(100deg, #181a1e 0%, #1f2128 100%);
+    border-top: 2px solid var(--orange);
+    border-bottom: 2px solid var(--orange);
+    padding: 64px 40px;
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .cta-band p { color: var(--text-muted); margin-bottom: 32px; font-size: 1rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .cta-band .cta-info { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .cta-band .cta-info a {
+    color: var(--orange);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cta-band .cta-info a:hover { color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer img { height: 44px; object-fit: contain; }
+  footer p { color: var(--text-muted); font-size: 0.82rem; }
+  footer .foot-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    margin-left: 20px;
+    transition: color 0.2s;
+  }
+  footer .foot-links a:hover { color: var(--orange); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 820px) {
+    nav { padding: 0 20px; }
+    nav .nav-links { display: none; }
+    .product-card { grid-template-columns: 1fr; }
+    .product-card.reverse { direction: ltr; }
+    .feat-list { grid-template-columns: 1fr; }
+    .section { padding: 48px 20px; }
+    .hero { padding: 52px 20px 44px; }
+    footer { flex-direction: column; align-items: flex-start; }
+    footer .foot-links a:first-child { margin-left: 0; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.6s ease both; }
+  .hero .hero-eyebrow { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero p { animation-delay: 0.25s; }
+  .hero-badges { animation-delay: 0.35s; }
+  .hero-ctas { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://www.newcitymechanical.net">
+    <img
+      class="logo"
+      src="https://static.wixstatic.com/media/752d38_2bf958c34c144863a53422fcc251efb6~mv2.png/v1/fill/w_212,h_53,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/text-only-transparent.png"
+      alt="New City Mechanical"
+    />
+  </a>
+  <div class="nav-links">
+    <a href="https://www.newcitymechanical.net">Home</a>
+    <a href="https://www.newcitymechanical.net/ac-services">AC Services</a>
+    <a href="https://www.newcitymechanical.net/heating-1">Heating</a>
+    <a href="https://www.newcitymechanical.net/copy-of-ac-services">Net-Zero</a>
+    <a href="https://www.newcitymechanical.net/gallery-1">Gallery</a>
+  </div>
+  <a class="nav-cta" href="tel:8016058848">Call 801-605-8848</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">New City Mechanical — Equipment Protection</p>
+  <h1>Stop <span>Costly</span> Equipment<br>Failures Before They Start</h1>
+  <p>Power imbalances, voltage faults, and surge events silently destroy your HVAC equipment every day. We install industry-leading monitoring and surge protection devices to keep your systems running — and your repair bills at zero.</p>
+  <div class="hero-badges">
+    <span class="badge">⚡ Phase Monitoring</span>
+    <span class="badge">🛡 Surge Protection</span>
+    <span class="badge">🏭 Commercial</span>
+    <span class="badge">🏠 Residential</span>
+    <span class="badge">✔ Factory Calibrated</span>
+  </div>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="tel:8016058848">Get a Free Quote</a>
+    <a class="btn-secondary" href="#products">See Products ↓</a>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS -->
+<div class="why-strip">
+  <div class="inner">
+    <p class="section-label">The Real Cost of Doing Nothing</p>
+    <h2>Power Problems Are More Expensive Than You Think</h2>
+    <div class="cost-grid">
+      <div class="cost-card">
+        <div class="cost-icon">🌡️</div>
+        <h3>Commercial Compressor</h3>
+        <p>Voltage faults are the #1 cause of premature compressor failure — the most expensive component in your system.</p>
+        <div class="price">$8,000+ <span>replacement + refrigerant + cleanup</span></div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">🏠</div>
+        <h3>Residential Compressor</h3>
+        <p>Inverter-driven heat pumps are especially vulnerable to voltage irregularities and power surges.</p>
+        <div class="price">$4,000+ <span>replacement + refrigerant + cleanup</span></div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">🖥️</div>
+        <h3>Inverter & Noise Boards</h3>
+        <p>Sensitive control boards are instantly destroyed by surge events — and they're not cheap to replace.</p>
+        <div class="price">$1,500 <span>per board replaced</span></div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">📈</div>
+        <h3>The Grid Problem</h3>
+        <p>As Utah's power grid expands and loads increase, voltage imbalances will become an increasingly common cause of equipment failure.</p>
+        <div class="price">Growing Risk <span>year over year</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products">
+
+  <!-- ── PRODUCT 1: ICM450A / ICM450A PLUS+ ── -->
+  <div class="section">
+    <div class="section-header">
+      <p class="section-label">Commercial — 3-Phase Systems</p>
+      <h2>ICM450A & ICM450A <span>PLUS+</span></h2>
+      <p>Programmable 3-Phase Line Voltage Monitors — the most advanced motor protection available for commercial HVAC, pumps, and industrial equipment.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-panel">
+        <!-- Using the pamphlet product image via inline SVG placeholder styled like the real units -->
+        <svg width="340" height="300" viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- ICM450A PLUS+ body -->
+          <rect x="30" y="20" width="280" height="180" rx="8" fill="#1a1d25" stroke="#ffa500" stroke-width="1.5"/>
+          <rect x="30" y="20" width="280" height="30" rx="8" fill="#111" />
+          <rect x="30" y="35" width="280" height="15" fill="#111" />
+          <text x="170" y="32" font-family="Oswald,sans-serif" font-size="11" fill="#ffa500" text-anchor="middle" letter-spacing="2">ICM450A PLUS+</text>
+          <!-- LCD screen -->
+          <rect x="55" y="65" width="140" height="50" rx="4" fill="#0a1a0a" stroke="#2a4a2a" stroke-width="1"/>
+          <text x="125" y="88" font-family="monospace" font-size="13" fill="#00cc44" text-anchor="middle">240V  240V</text>
+          <text x="125" y="104" font-family="monospace" font-size="11" fill="#00cc44" text-anchor="middle">239V  BALANCED</text>
+          <!-- buttons -->
+          <rect x="212" y="68" width="24" height="14" rx="3" fill="#222" stroke="#555" stroke-width="0.5"/>
+          <rect x="244" y="68" width="24" height="14" rx="3" fill="#222" stroke="#555" stroke-width="0.5"/>
+          <rect x="212" y="90" width="24" height="14" rx="3" fill="#222" stroke="#555" stroke-width="0.5"/>
+          <rect x="244" y="90" width="24" height="14" rx="3" fill="#222" stroke="#555" stroke-width="0.5"/>
+          <text x="224" y="78" font-size="8" fill="#aaa" text-anchor="middle">▲</text>
+          <text x="256" y="78" font-size="8" fill="#aaa" text-anchor="middle">▼</text>
+          <text x="224" y="100" font-size="8" fill="#aaa" text-anchor="middle">◄</text>
+          <text x="256" y="100" font-size="8" fill="#aaa" text-anchor="middle">►</text>
+          <!-- LEDs -->
+          <circle cx="60" cy="145" r="5" fill="#00dd00"/>
+          <circle cx="78" cy="145" r="5" fill="#ffa500"/>
+          <circle cx="96" cy="145" r="5" fill="#dd0000"/>
+          <text x="62" y="158" font-size="7" fill="#666" text-anchor="middle">PWR</text>
+          <text x="80" y="158" font-size="7" fill="#666" text-anchor="middle">FLT</text>
+          <text x="98" y="158" font-size="7" fill="#666" text-anchor="middle">ALM</text>
+          <!-- terminals -->
+          <rect x="55" y="170" width="230" height="18" rx="2" fill="#111" stroke="#333" stroke-width="0.5"/>
+          <text x="170" y="182" font-size="7" fill="#555" text-anchor="middle">T1  T2  L1  L2  L3  NO  C  NC  GND</text>
+          <!-- UL badge -->
+          <circle cx="290" cy="180" r="14" fill="none" stroke="#888" stroke-width="1"/>
+          <text x="290" y="184" font-size="8" fill="#aaa" text-anchor="middle" font-weight="bold">UL</text>
+          <!-- ICM450A (smaller, below) -->
+          <rect x="50" y="215" width="240" height="70" rx="6" fill="#161920" stroke="#444" stroke-width="1"/>
+          <text x="170" y="228" font-family="Oswald,sans-serif" font-size="9" fill="#888" text-anchor="middle" letter-spacing="2">ICM450A</text>
+          <rect x="65" y="233" width="110" height="34" rx="3" fill="#0a1a0a" stroke="#1a3a1a" stroke-width="0.5"/>
+          <text x="120" y="252" font-family="monospace" font-size="10" fill="#00cc44" text-anchor="middle">480V  480V</text>
+          <circle cx="205" cy="250" r="4" fill="#00dd00"/>
+          <circle cx="220" cy="250" r="4" fill="#555"/>
+          <circle cx="235" cy="250" r="4" fill="#555"/>
+          <text x="204" y="266" font-size="6" fill="#555" text-anchor="middle">PWR</text>
+          <text x="220" y="266" font-size="6" fill="#555" text-anchor="middle">FLT</text>
+          <text x="236" y="266" font-size="6" fill="#555" text-anchor="middle">ALM</text>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <p class="product-type">Phase Monitor — Commercial</p>
+        <h2>ICM450A & ICM450A PLUS+</h2>
+        <p class="subtitle">Programmable 3-Phase Line Voltage Monitor</p>
+        <p>
+          For over two decades, ICM has led the industry in line voltage controls. The ICM450A and ICM450A PLUS+ deliver simultaneous 3-phase true RMS voltage monitoring, catching dangerous faults before they destroy motors, compressors, and other critical equipment.
+        </p>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(event,'feat-450')">Features</button>
+          <button class="tab-btn" onclick="switchTab(event,'spec-450')">Specifications</button>
+          <button class="tab-btn" onclick="switchTab(event,'comp-450')">Compare Models</button>
+        </div>
+
+        <div id="feat-450" class="tab-panel active">
+          <ul class="feat-list">
+            <li>Backlit LCD display</li>
+            <li>Simultaneous 3-phase true RMS monitoring</li>
+            <li>Factory calibrated</li>
+            <li>3-phase voltages on LCD simultaneously</li>
+            <li>Fault memory storage</li>
+            <li>High / low voltage fault detection</li>
+            <li>Voltage unbalance protection</li>
+            <li>Phase loss detection</li>
+            <li>Phase reversal protection</li>
+            <li>Real time clock (PLUS+ only)</li>
+            <li>Date &amp; time stamped events (PLUS+ only)</li>
+            <li>Modbus RS485 communications (PLUS+ only)</li>
+            <li>Fully adjustable variables</li>
+            <li>LED indicators</li>
+            <li>Common ¼" quick connect terminations</li>
+            <li>English or Spanish menu options</li>
+          </ul>
+        </div>
+
+        <div id="spec-450" class="tab-panel">
+          <table class="specs-table">
+            <thead><tr><th>Specification</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Monitoring Type</td><td>3-Phase True RMS</td></tr>
+              <tr><td>Fault Detection</td><td>High/Low V, Unbalance, Phase Loss, Phase Reversal</td></tr>
+              <tr><td>Display</td><td>Backlit LCD</td></tr>
+              <tr><td>Communications</td><td>Modbus RS485 (PLUS+)</td></tr>
+              <tr><td>Terminations</td><td>Common ¼" quick connect</td></tr>
+              <tr><td>Languages</td><td>English / Spanish</td></tr>
+              <tr><td>UL Listed</td><td>E53944</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="comp-450" class="tab-panel">
+          <table class="specs-table">
+            <thead><tr><th>Feature</th><th>ICM450A</th><th>PLUS+</th></tr></thead>
+            <tbody>
+              <tr><td>Backlit LCD</td><td>✓</td><td>✓</td></tr>
+              <tr><td>3-Phase RMS Monitoring</td><td>✓</td><td>✓</td></tr>
+              <tr><td>Fault Memory</td><td>✓</td><td>✓</td></tr>
+              <tr><td>High/Low Voltage Faults</td><td>✓</td><td>✓</td></tr>
+              <tr><td>Unbalance / Phase Loss</td><td>✓</td><td>✓</td></tr>
+              <tr><td>Real Time Clock</td><td>—</td><td>✓</td></tr>
+              <tr><td>Time-Stamped Events</td><td>—</td><td>✓</td></tr>
+              <tr><td>Modbus RS485</td><td>—</td><td>✓</td></tr>
+              <tr><td>LED Indicators</td><td>✓</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- DTK-CMXPLUS Series -->
+    <div class="section-header" style="margin-top:20px;">
+      <p class="section-label">Commercial — Surge Protection</p>
+      <h2>DTK-CMXPLUS <span>Series</span></h2>
+      <p>Three Phase Surge Protective Devices for 240V, 480V, and 600V commercial systems. Engineered to handle brutal surge events and automatically reset for the next one.</p>
+    </div>
+
+    <div class="product-card reverse">
+      <div class="product-img-panel">
+        <svg width="300" height="280" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- DTK device body -->
+          <rect x="60" y="20" width="180" height="220" rx="8" fill="#0f1115" stroke="#333" stroke-width="1.5"/>
+          <rect x="60" y="20" width="180" height="40" rx="8" fill="#1a1d22"/>
+          <rect x="60" y="45" width="180" height="15" fill="#1a1d22"/>
+          <text x="150" y="36" font-family="Oswald,sans-serif" font-size="10" fill="#ffa500" text-anchor="middle" letter-spacing="1.5">DTK-4803CMXPLUS</text>
+          <text x="150" y="50" font-family="Oswald,sans-serif" font-size="8" fill="#888" text-anchor="middle">DITEK</text>
+          <!-- LED indicator -->
+          <circle cx="150" cy="90" r="12" fill="#001100" stroke="#003300" stroke-width="1"/>
+          <circle cx="150" cy="90" r="7" fill="#00dd44"/>
+          <text x="150" y="115" font-size="8" fill="#666" text-anchor="middle">STATUS LED</text>
+          <!-- Label area -->
+          <rect x="80" y="128" width="140" height="60" rx="3" fill="#0a0c0f" stroke="#222" stroke-width="0.5"/>
+          <text x="150" y="145" font-size="7" fill="#666" text-anchor="middle">NEMA 4X Enclosure</text>
+          <text x="150" y="158" font-size="7" fill="#888" text-anchor="middle">480VAC 3Φ Delta</text>
+          <text x="150" y="171" font-size="7" fill="#888" text-anchor="middle">75,000A Surge Rating</text>
+          <text x="150" y="184" font-size="7" fill="#888" text-anchor="middle">SCCR: 100,000A</text>
+          <!-- Terminals bottom -->
+          <rect x="80" y="205" width="140" height="20" rx="3" fill="#111" stroke="#333" stroke-width="0.5"/>
+          <text x="150" y="218" font-size="7" fill="#555" text-anchor="middle">L1  L2  L3  GND</text>
+          <!-- wire leads -->
+          <line x1="95" y1="225" x2="85" y2="265" stroke="#1a6a1a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="115" y1="225" x2="108" y2="265" stroke="#1a1a6a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="135" y1="225" x2="135" y2="265" stroke="#6a1a1a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="185" y1="225" x2="192" y2="265" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+          <!-- UL mark -->
+          <circle cx="215" cy="175" r="14" fill="none" stroke="#666" stroke-width="1"/>
+          <text x="215" y="179" font-size="9" fill="#888" text-anchor="middle" font-weight="bold">UL</text>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <p class="product-type">Surge Protective Device — Commercial</p>
+        <h2>DTK-CMXPLUS Series</h2>
+        <p class="subtitle">Three Phase Surge Protection — 240V / 480V / 600V</p>
+        <p>
+          DITEK's DTK-CMXPLUS Series provides powerful, parallel-mount surge protection for 3-phase commercial systems. Housed in a weatherproof NEMA 4X enclosure, these units protect electric panels, control panels, pumps, motors, and HVAC equipment from surge events that would otherwise cost thousands.
+        </p>
+
+        <ul class="feat-list">
+          <li>NEMA 4X weatherproof enclosure</li>
+          <li>Parallel connection — easy install</li>
+          <li>Diagnostic LED indicator</li>
+          <li>Auto-resets after surge events</li>
+          <li>75,000A surge current rating</li>
+          <li>100,000A SCCR</li>
+          <li>10kA nominal discharge (In)</li>
+          <li>240V, 480V, and 600V models</li>
+        </ul>
+
+        <table class="specs-table">
+          <thead><tr><th>Model</th><th>Voltage</th><th>MCOV</th><th>L-G Protection</th></tr></thead>
+          <tbody>
+            <tr><td>DTK-2403CMXPLUS</td><td>208/240V</td><td>320V/640V</td><td>1200V</td></tr>
+            <tr><td>DTK-4803CMXPLUS</td><td>480V</td><td>550V/1100V</td><td>1800V</td></tr>
+            <tr><td>DTK-6003CMXPLUS</td><td>600V</td><td>690V/1380V</td><td>2000V</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ── PRODUCT 2: ICM492 + DTK-CM+ ── -->
+  <div class="section dark-section" style="background:#0e1013; max-width:100%; padding:80px 0;">
+    <div style="max-width:1160px; margin:0 auto; padding:0 40px;">
+
+      <div class="section-header">
+        <p class="section-label">Residential — Single Phase Systems</p>
+        <h2>ICM492 & DTK-CM+ <span>Series</span></h2>
+        <p>Purpose-built protection for residential HVAC, inverter-driven heat pumps, and single-phase equipment. Easy to install, fully adjustable, and backed by a residential warranty.</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-panel">
+          <svg width="320" height="280" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- ICM492 body -->
+            <rect x="30" y="30" width="260" height="160" rx="6" fill="#1a1c22" stroke="#ffa500" stroke-width="1.5"/>
+            <rect x="30" y="30" width="260" height="28" rx="6" fill="#111"/>
+            <rect x="30" y="45" width="260" height="13" fill="#111"/>
+            <text x="160" y="42" font-family="Oswald,sans-serif" font-size="10" fill="#ffa500" text-anchor="middle" letter-spacing="2">ICM492</text>
+            <!-- Digital display -->
+            <rect x="48" y="72" width="100" height="42" rx="3" fill="#0a1a0a" stroke="#1a3a1a" stroke-width="1"/>
+            <text x="98" y="90" font-family="monospace" font-size="18" fill="#00dd44" text-anchor="middle" font-weight="bold">120</text>
+            <text x="98" y="107" font-family="monospace" font-size="8" fill="#00aa33" text-anchor="middle">VAC  NORMAL</text>
+            <!-- Adjustment knobs -->
+            <circle cx="175" cy="85" r="13" fill="#111" stroke="#444" stroke-width="1.5"/>
+            <circle cx="205" cy="85" r="13" fill="#111" stroke="#444" stroke-width="1.5"/>
+            <circle cx="235" cy="85" r="13" fill="#111" stroke="#444" stroke-width="1.5"/>
+            <text x="175" y="89" font-size="7" fill="#888" text-anchor="middle">SET V</text>
+            <text x="205" y="89" font-size="7" fill="#888" text-anchor="middle">DELAY</text>
+            <text x="235" y="89" font-size="7" fill="#888" text-anchor="middle">RESP</text>
+            <!-- LED and relay indicators -->
+            <circle cx="55" cy="148" r="5" fill="#00cc00"/>
+            <circle cx="72" cy="148" r="5" fill="#888"/>
+            <rect x="88" y="143" width="40" height="10" rx="2" fill="#111" stroke="#333" stroke-width="0.5"/>
+            <text x="108" y="150" font-size="6" fill="#666" text-anchor="middle">RELAY</text>
+            <!-- Terminals -->
+            <rect x="48" y="163" width="224" height="16" rx="2" fill="#111" stroke="#333" stroke-width="0.5"/>
+            <text x="160" y="174" font-size="7" fill="#555" text-anchor="middle">NO  NC  COM  RELAY  L1  L2  N  GND  CTRL+  CTRL-</text>
+            <!-- UL badge -->
+            <circle cx="270" cy="155" r="11" fill="none" stroke="#777" stroke-width="1"/>
+            <text x="270" y="159" font-size="8" fill="#999" text-anchor="middle" font-weight="bold">UL</text>
+
+            <!-- Enclosure box (installed view) -->
+            <rect x="55" y="215" width="210" height="55" rx="5" fill="#0d0f14" stroke="#2a2d35" stroke-width="1.5"/>
+            <text x="160" y="232" font-size="7" fill="#555" text-anchor="middle">NEMA 4X WEATHERPROOF ENCLOSURE</text>
+            <rect x="70" y="238" width="180" height="24" rx="3" fill="#13161c" stroke="#1e2128" stroke-width="0.5"/>
+            <text x="160" y="253" font-size="7" fill="#888" text-anchor="middle">DTK-120/240CM+ shown installed</text>
+          </svg>
+        </div>
+
+        <div class="product-info">
+          <p class="product-type">Single Phase Monitor — Residential</p>
+          <h2>ICM492</h2>
+          <p class="subtitle">Single Phase Digital Line Voltage Monitor</p>
+          <p>
+            Designed specifically for residential applications and inverter-driven heat pumps, the ICM492 monitors single-phase power and protects against over/under voltage and rapid short cycling caused by transient faults and power interruptions — all on an easy-to-read backlit digital display.
+          </p>
+
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(event,'feat-492')">Features</button>
+            <button class="tab-btn" onclick="switchTab(event,'spec-492')">Specifications</button>
+          </div>
+
+          <div id="feat-492" class="tab-panel active">
+            <ul class="feat-list">
+              <li>Protects against over &amp; under voltage</li>
+              <li>Anti-short cycle time delay protection</li>
+              <li>Easy-view backlit digital display</li>
+              <li>Adjustable voltage set point (95–280 VAC)</li>
+              <li>Adjustable anti-short cycle delay (0–720 sec)</li>
+              <li>Adjustable response time (0.1–10 sec)</li>
+              <li>5-fault memory</li>
+              <li>Universal line voltage input</li>
+              <li>Heavy duty SPDT relay output</li>
+              <li>Universal control voltage input</li>
+              <li>Thermostat integration capable</li>
+              <li>Control mode (On and Off)</li>
+            </ul>
+          </div>
+
+          <div id="spec-492" class="tab-panel">
+            <table class="specs-table">
+              <thead><tr><th>Specification</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Voltage Input Range</td><td>80–300 VAC</td></tr>
+                <tr><td>Frequency</td><td>50/60 Hz</td></tr>
+                <tr><td>Accuracy</td><td>±2%</td></tr>
+                <tr><td>Voltage Set Point</td><td>95–280 VAC (adjustable)</td></tr>
+                <tr><td>Over/Under Voltage Setting</td><td>5–25% (adjustable)</td></tr>
+                <tr><td>Anti-Short Cycle Delay</td><td>0–720 seconds</td></tr>
+                <tr><td>Response Time</td><td>0.1–10 seconds</td></tr>
+                <tr><td>Output Relay</td><td>SPDT, 10A @ 277 VAC</td></tr>
+                <tr><td>Control Voltage</td><td>24–240 VAC</td></tr>
+                <tr><td>Max Current Draw</td><td>50mA @ 120V / 100mA @ 240V</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DTK-CM+ -->
+      <div class="section-header" style="margin-top:20px;">
+        <p class="section-label">Residential — Surge Protection</p>
+        <h2>DTK-CM+ <span>Series</span></h2>
+        <p>Split-phase surge protection for residential systems — including a 3-year $7,500 connected equipment warranty on the 120/240V model.</p>
+      </div>
+
+      <div class="product-card reverse">
+        <div class="product-img-panel">
+          <svg width="280" height="260" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- Compact residential DTK -->
+            <rect x="70" y="20" width="140" height="190" rx="8" fill="#0d0f12" stroke="#2a2d35" stroke-width="1.5"/>
+            <rect x="70" y="20" width="140" height="35" rx="8" fill="#141619"/>
+            <rect x="70" y="42" width="140" height="13" fill="#141619"/>
+            <text x="140" y="33" font-family="Oswald,sans-serif" font-size="9" fill="#ffa500" text-anchor="middle" letter-spacing="1.5">DTK-120/240CM+</text>
+            <text x="140" y="47" font-family="Oswald,sans-serif" font-size="7" fill="#888" text-anchor="middle">DITEK</text>
+            <!-- Green LED -->
+            <circle cx="140" cy="90" r="11" fill="#001100" stroke="#002200"/>
+            <circle cx="140" cy="90" r="7" fill="#00dd44"/>
+            <text x="140" y="110" font-size="7" fill="#555" text-anchor="middle">ACTIVE</text>
+            <!-- info box -->
+            <rect x="85" y="118" width="110" height="60" rx="3" fill="#0a0c0f" stroke="#1a1d22" stroke-width="0.5"/>
+            <text x="140" y="133" font-size="6.5" fill="#666" text-anchor="middle">NEMA 4X Enclosure</text>
+            <text x="140" y="147" font-size="6.5" fill="#888" text-anchor="middle">120/240VAC Split Phase</text>
+            <text x="140" y="161" font-size="6.5" fill="#888" text-anchor="middle">50,000A Surge Rating</text>
+            <text x="140" y="175" font-size="6.5" fill="#888" text-anchor="middle">$7,500 Equipment Warranty</text>
+            <!-- terminals -->
+            <rect x="85" y="190" width="110" height="15" rx="2" fill="#111" stroke="#2a2d35" stroke-width="0.5"/>
+            <text x="140" y="200" font-size="6" fill="#555" text-anchor="middle">L1  L2  N  GND</text>
+            <!-- wires -->
+            <line x1="100" y1="205" x2="92" y2="240" stroke="#1a6a1a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="118" y1="205" x2="114" y2="240" stroke="#1a1a6a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="162" y1="205" x2="166" y2="240" stroke="#6a1a1a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="180" y1="205" x2="188" y2="240" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+            <!-- UL -->
+            <circle cx="192" cy="172" r="11" fill="none" stroke="#555" stroke-width="1"/>
+            <text x="192" y="176" font-size="8" fill="#777" text-anchor="middle" font-weight="bold">UL</text>
+          </svg>
+        </div>
+
+        <div class="product-info">
+          <p class="product-type">Surge Protective Device — Residential</p>
+          <h2>DTK-CM+ Series</h2>
+          <p class="subtitle">Split Phase Surge Protection — 120/240V & 240/480V</p>
+          <p>
+            DITEK's DTK-CM+ Series brings compact, parallel-mount surge protection to residential and light commercial systems. The 120/240V model includes a 3-year $7,500 connected equipment warranty — giving homeowners genuine peace of mind alongside real protection.
+          </p>
+
+          <ul class="feat-list">
+            <li>NEMA 4X weatherproof enclosure</li>
+            <li>Parallel connection — easy install</li>
+            <li>Diagnostic LED indicator</li>
+            <li>Auto-resets after surge events</li>
+            <li>50,000A surge current rating</li>
+            <li>100,000A SCCR</li>
+            <li>10kA nominal discharge (In)</li>
+            <li>3-year $7,500 warranty (120/240CM+)</li>
+          </ul>
+
+          <table class="specs-table">
+            <thead><tr><th>Model</th><th>Voltage</th><th>MCOV</th><th>L-G Protection</th></tr></thead>
+            <tbody>
+              <tr><td>DTK-120/240CM+</td><td>120/240V</td><td>150V/300V</td><td>700V</td></tr>
+              <tr><td>DTK-240/480CM+</td><td>240/480V</td><td>320V/640V</td><td>1200V</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- WHY NEW CITY MECHANICAL -->
+<div class="section">
+  <div class="section-header">
+    <p class="section-label">Why Choose New City Mechanical</p>
+    <h2>Expert Installation, <span>Zero Guesswork</span></h2>
+    <p>Buying the right protection device is only half the equation. Proper installation and configuration by an experienced HVAC technician is what makes these devices actually work.</p>
+  </div>
+  <div class="benefit-grid">
+    <div class="benefit-card">
+      <div class="icon">🔧</div>
+      <h3>Certified Technicians</h3>
+      <p>Our team is among the most certified in Utah, with deep expertise across all major HVAC brands and electrical systems — residential and commercial.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="icon">⚡</div>
+      <h3>Proper Configuration</h3>
+      <p>Phase monitors and voltage controls require calibration specific to your system. We set thresholds correctly the first time so protection is tight, not triggering false faults.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="icon">🏆</div>
+      <h3>20+ Years Experience</h3>
+      <p>From residential mini-splits to 300+ ton commercial systems, we've protected equipment at every scale across Utah and beyond.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="icon">💰</div>
+      <h3>Protection That Pays For Itself</h3>
+      <p>A single prevented compressor failure pays for years of protection devices. We help you calculate the ROI before you commit to anything.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="icon">📋</div>
+      <h3>Free Estimates</h3>
+      <p>We provide up-front, honest cost estimates with no obligation. Know your numbers before any work begins — that's the New City promise.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="icon">🌿</div>
+      <h3>Long-Term Thinking</h3>
+      <p>As Utah's grid grows and power loads increase, voltage issues will only get worse. We help you build in protection now, not after the first failure.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Ready to <span style="color:var(--orange);">Protect</span> Your Equipment?</h2>
+  <p>Contact New City Mechanical today for a free consultation. We'll assess your system, recommend the right protection products, and install everything correctly the first time.</p>
+  <a class="btn-primary" href="tel:8016058848" style="font-size:1rem; padding:16px 40px;">Call for a Free Quote</a>
+  <div class="cta-info">
+    <a href="tel:8016058848">📞 801-605-8848</a>
+    <a href="mailto:chris@newcitymechanical.com">✉️ chris@newcitymechanical.com</a>
+    <a href="https://www.newcitymechanical.net" target="_blank">🌐 newcitymechanical.net</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img
+    src="https://static.wixstatic.com/media/752d38_c4575ac41a724754a32e4bb8b81c0f89~mv2.png/v1/fill/w_381,h_381,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/full-logo-transparent.png"
+    alt="New City Mechanical Logo"
+  />
+  <p>© 2024 New City Mechanical &nbsp;·&nbsp; 5187 1500 W Suite #5, Riverdale, UT 84405</p>
+  <div class="foot-links">
+    <a href="https://www.newcitymechanical.net">Home</a>
+    <a href="https://www.newcitymechanical.net/ac-services">AC Services</a>
+    <a href="https://www.newcitymechanical.net/heating-1">Heating</a>
+    <a href="https://www.newcitymechanical.net/gallery-1">Gallery</a>
+  </div>
+</footer>
+
+<script>
+function switchTab(e, panelId) {
+  const container = e.target.closest('.product-info');
+  container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  container.querySelector('#' + panelId).classList.add('active');
+}
+</script>
+</body>
+</html>
